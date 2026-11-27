@@ -13,7 +13,7 @@ import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 // CHANGE THE IMAGE SOURCE HERE.
-import scrollExpandImage from '../cat.jpg';
+const scrollExpandImage = '/cat.jpg';
 
 // Importing global styles
 import './index.css';

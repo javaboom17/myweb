@@ -1,0 +1,120 @@
+.projects-section {
+  scroll-margin-top: 74px;
+}
+
+.projects-section__eyebrow {
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.projects-section__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 18px;
+}
+
+.projects-section__card {
+  position: relative;
+  display: flex;
+  min-height: 270px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.projects-section__card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.projects-section__card.is-featured {
+  background:
+    linear-gradient(145deg, rgba(59, 130, 246, 0.14), transparent 75%),
+    var(--surface);
+  border-color: rgba(59, 130, 246, 0.55);
+}
+
+.projects-section__icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  color: var(--accent-2);
+  background: rgba(59, 130, 246, 0.12);
+  border-radius: 13px;
+  font-size: 1.25rem;
+}
+
+.projects-section__badge {
+  position: absolute;
+  top: 28px;
+  right: 24px;
+  padding: 5px 10px;
+  color: var(--accent-2);
+  background: rgba(59, 130, 246, 0.12);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.projects-section__card h3 {
+  font-size: 1.1rem;
+}
+
+.projects-section__card > p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.projects-section__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: auto;
+}
+
+.projects-section__tags span {
+  padding: 4px 9px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.7rem;
+}
+
+.projects-section__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 4px;
+  padding: 9px 15px;
+  color: white;
+  background: var(--accent);
+  border: 0;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 650;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.projects-section__action:hover {
+  background: var(--accent-2);
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-section__card,
+  .projects-section__action {
+    transition: none;
+  }
+}

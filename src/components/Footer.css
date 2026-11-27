@@ -1,0 +1,41 @@
+.portfolio-footer {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 36px 20px;
+  color: var(--muted);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.portfolio-footer__message {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.portfolio-footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+.portfolio-footer__socials a {
+  color: var(--muted);
+  font-size: 0.88rem;
+  transition: color 0.2s ease;
+}
+
+.portfolio-footer__socials a:hover,
+.portfolio-footer__socials a:focus-visible {
+  color: var(--accent);
+}
+
+.portfolio-footer__copyright {
+  font-size: 0.78rem;
+}
+
+.portfolio-footer__copyright span {
+  color: var(--accent);
+}

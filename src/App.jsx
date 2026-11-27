@@ -5,14 +5,45 @@ import { useState } from 'react';
 import ParticleText from './components/ParticleText';
 import ChatWindow from './components/ChatWindow';
 import ShinyText from './components/ShinyText';
+import ScrollExpand from './components/ScrollExpand';
 import Navbar from './components/Navbar';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
+import Contact from './components/Contact';
 import Footer from './components/Footer';
+// CHANGE THE IMAGE SOURCE HERE.
+import scrollExpandImage from '../cat.jpg';
 
 // Importing global styles
 import './index.css';
+
+// CHANGE THE SCROLL DISTANCE AND HOLD SETTINGS HERE.
+const scrollDistance = 1.2;
+const holdDistance = 0.35;
+
+const scrollExpandConfig = {
+  src: scrollExpandImage,
+  // CHANGE THE IMAGE DESCRIPTION AND TITLE TEXT HERE.
+  alt: 'An orange cat looking at the camera in a garage',
+  title: 'EXPLORE',
+  scrollHint: 'Scroll here to expand',
+  // CHANGE THE SCROLL EXPANSION CONFIGURATION HERE.
+  startWidth: 42,
+  startHeight: 58,
+  startRadius: 24,
+  endRadius: 0,
+  mediaZoom: 1.35,
+  scrollDistance,
+  holdDistance,
+  smoothing: 0.1,
+  overlayScrim: 0.45,
+  useWindowScroll: true,
+  enabled: true,
+};
+
+const scrollExpandSectionHeight =
+  (1 + scrollDistance + holdDistance) * 100;
 
 function App() {
   // State to control whether the chat window is open or closed (default is false)
@@ -23,7 +54,7 @@ function App() {
     <div style={{ minHeight: '100vh', position: 'relative', overflowX: 'clip' }}>
       <Navbar />
       
-      {/* HERO SECTION: Holds the particle animation and main introduction */}
+      {/* HERO SECTION: Holds the particle animation */}
       <div
         id="home"
         style={{
@@ -46,6 +77,7 @@ function App() {
           }}
         >
           <ParticleText
+            className="particle-text--expanded"
             text="WELCOME"
             particleSize={4}
             density={5}
@@ -59,53 +91,87 @@ function App() {
             clickBurst
             burstStrength={2.5}
             pointerRepel={54}
-            repelRadius={125}
+            repelRadius={160}
             trigger="mount"
             fontSize="clamp(2.5rem, 8vw, 6rem)"
             fontWeight={900}
             glow={false}
           />
         </div>
-        
-        {/* 2. Main Heading (Shiny Text Effect) */}
-        <div style={{ marginTop: 'auto', paddingBottom: '12px', textAlign: 'center' }}>
-          <div style={{ fontSize: 'clamp(1.25rem, 3vw, 2rem)' }}>
-            <ShinyText
-              text="Javohir Abduvohidov"
-              color="#b5b5b5"
-              shineColor="#421596"
-              speed={3.4}
-              shineWidth={40}
-              softness={0.8}
-              trigger="loop"
-              delay={0}
-              angle={120}
-              bands={1}
-              glow={0.3}
-              direction="left"
-              easing="smooth"
-              yoyo={false}
-              followPointer={false}
-              pauseOnHover={false}
-              disabled={false}
-            />
-          </div>
-          <p
-            style={{
-              color: '#888',
-              marginTop: '8px',
-              fontSize: '0.9rem',
-              letterSpacing: '2px',
-            }}
-          >
-            Frontend Programmer
-          </p>
-        </div>
+
       </div>
+
+      {/* 2. Scroll-expanding image in the open space below WELCOME */}
+      <section
+        className="scroll-expand-section"
+        aria-label="Scroll to expand the featured image"
+        style={{ height: `${scrollExpandSectionHeight}vh` }}
+      >
+        <ScrollExpand {...scrollExpandConfig} style={{ height: '100%' }}>
+          {/* CHANGE THE OVERLAY TEXT HERE. */}
+          <h2>Building useful experiences for the web</h2>
+          <p>Thoughtful design, brought to life with code.</p>
+        </ScrollExpand>
+      </section>
+
+      {/* 3. Main Heading (Shiny Text Effect) */}
+      <section
+        className="scroll-expand-followup"
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          minHeight: '100vh',
+          textAlign: 'center',
+        }}
+      >
+        <div
+          style={{
+            fontSize: 'clamp(2.5rem, 6vw, 5rem)',
+            textAlign: 'center',
+            display: 'flex',
+            justifyContent: 'center',
+          }}
+        >
+          <ShinyText
+            text="Javohir"
+            color="#b5b5b5"
+            shineColor="#421596"
+            speed={3.4}
+            shineWidth={40}
+            softness={0.8}
+            trigger="loop"
+            delay={0}
+            angle={120}
+            bands={1}
+            glow={0.3}
+            direction="left"
+            easing="smooth"
+            yoyo={false}
+            followPointer={false}
+            pauseOnHover={false}
+            disabled={false}
+          />
+        </div>
+        <p
+          style={{
+            color: '#888',
+            marginTop: '15px',
+            fontSize: 'clamp(1rem, 2vw, 1.5rem)',
+            letterSpacing: '2px',
+            textAlign: 'center',
+            textTransform: 'uppercase',
+          }}
+        >
+          Frontend Programmer
+        </p>
+      </section>
 
       <About />
       <Skills />
       <Projects onOpenChat={() => setIsChatOpen(true)} />
+      <Contact />
       <Footer />
 
       {/* FLOATING ACTION BUTTON: Opens the chat window when clicked */}

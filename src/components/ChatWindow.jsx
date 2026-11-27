@@ -3,7 +3,7 @@ import ChatMessage from './ChatMessage.jsx';
 import useSpeechRecognition from '../hooks/useSpeechRecognition.js';
 import './ChatWindow.css';
 
-const CHAT_API_URL = 'http://localhost:3001/api/chat';
+const CHAT_API_URL = '/api/chat';
 
 const GREETING =
   "Hi! I'm Javohir's AI assistant. Ask me about his skills, projects, or anything IT-related.";
@@ -54,7 +54,7 @@ export default function ChatWindow({ onClose }) {
         ...history,
         {
           role: 'assistant',
-          content: `Sorry, I couldn't get a reply from the chat service. ${reason} Check that the backend is running on port 3001 and that GEMINI_API_KEY is configured in backend/.env.`,
+          content: `Sorry, I couldn't get a reply from the chat service. ${reason} Check that the chat API is running and GEMINI_API_KEY is configured on the backend.`,
         },
       ]);
     } finally {
@@ -77,7 +77,7 @@ export default function ChatWindow({ onClose }) {
         <span className="dot" aria-hidden="true" />
         <div>
           <h3>Javohir's AI Assistant</h3>
-          <p>Powered by Gemini · answers about Javohir & IT</p>
+          <p>Answers about Javohir &amp; IT</p>
         </div>
         <button
           className="chat-close"

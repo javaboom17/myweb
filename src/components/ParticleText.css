@@ -9,6 +9,13 @@
   isolation: isolate;
 }
 
+.particle-text.particle-text--expanded {
+  width: calc(100% + 320px);
+  height: calc(100% + 320px);
+  margin: -160px;
+  overflow: visible;
+}
+
 .particle-text__canvas {
   position: absolute;
   inset: 0;

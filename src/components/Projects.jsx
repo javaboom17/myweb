@@ -3,12 +3,18 @@ import './Projects.css';
 const projects = [
   {
     title: 'AI Personal Assistant',
-    description: 'Placeholder',
+    description:
+      'An interactive chatbot integrated into my portfolio. Features include voice input, chat history, and a secure backend proxy.',
+    tags: ['React', 'Node.js'],
     featured: true,
     action: 'Chat with assistant',
   },
-  { title: 'Project Title', description: 'Project description' },
-  { title: 'Project Title', description: 'Project description' },
+  {
+    title: "Java's Portfolio Website",
+    description:
+      'The website you are currently viewing. Built with React and Vite, featuring Particle Text animations, custom scroll effects, and a responsive dark/light theme.',
+    tags: ['React', 'Vite', 'CSS3', 'Vercel'],
+  },
 ];
 
 export default function Projects({ onOpenChat }) {
@@ -22,10 +28,12 @@ export default function Projects({ onOpenChat }) {
       <h2 className="section-title" id="projects-title">
         Featured <span>projects</span>
       </h2>
-      <p className="section-sub">Placeholder</p>
+      <p className="section-sub">
+        A selection of interactive applications and web experiences.
+      </p>
 
       <div className="projects-section__grid">
-        {projects.map(({ title, description, featured, action }, index) => (
+        {projects.map(({ title, description, tags, featured, action }, index) => (
           <article
             className={`projects-section__card${featured ? ' is-featured' : ''}`}
             key={`${title}-${index}`}
@@ -36,9 +44,10 @@ export default function Projects({ onOpenChat }) {
             {featured && <span className="projects-section__badge">Featured</span>}
             <h3>{title}</h3>
             <p>{description}</p>
-            <div className="projects-section__tags" aria-label="Project tags">
-              <span>Placeholder</span>
-              <span>Placeholder</span>
+            <div className="projects-section__tags" aria-label={`${title} tech stack`}>
+              {tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
             </div>
             {featured && (
               <button

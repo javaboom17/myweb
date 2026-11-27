@@ -27,37 +27,13 @@
   gap: 16px;
 }
 
-.about-section__image-placeholder {
-  display: grid;
-  min-height: 230px;
-  place-content: center;
-  gap: 8px;
-  overflow: hidden;
-  color: var(--muted);
-  text-align: center;
-  background:
-    radial-gradient(ellipse at 30% 20%, rgba(59, 130, 246, 0.22), transparent 55%),
-    var(--surface);
+.about-section__photo {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
   border: 1px solid var(--border);
   border-radius: 22px;
-}
-
-.about-section__image-placeholder > span {
-  display: grid;
-  width: 88px;
-  height: 88px;
-  place-items: center;
-  margin: 0 auto;
-  color: var(--accent-2);
-  background: rgba(59, 130, 246, 0.12);
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  font-size: 2rem;
-  font-weight: 800;
-}
-
-.about-section__image-placeholder small {
-  font-size: 0.78rem;
 }
 
 .about-section__stats {

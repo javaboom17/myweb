@@ -3,7 +3,7 @@ import ChatMessage from './ChatMessage.jsx';
 import useSpeechRecognition from '../hooks/useSpeechRecognition.js';
 import './ChatWindow.css';
 
-const CHAT_API_URL = '/api/chat';
+const CHAT_API_URL = 'https://mywebserv.onrender.com/api/chat';
 
 const GREETING =
   "Hi! I'm Javohir's AI assistant. Ask me about his skills, projects, or anything IT-related.";

@@ -175,22 +175,15 @@ function App() {
       <Footer />
 
       {/* FLOATING ACTION BUTTON: Opens the chat window when clicked */}
-      <button 
-        onClick={() => setIsChatOpen(true)} // Sets the state to true to open the chat
-        style={{
-          position: 'fixed', bottom: '20px', right: '20px', // Sticks to the bottom right corner
-          padding: '15px 25px', 
-          borderRadius: '50px', // Makes the button pill-shaped
-          backgroundColor: '#3b82f6', // Blue background color
-          color: 'white', 
-          border: 'none', 
-          cursor: 'pointer', 
-          fontSize: '16px',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.2)' // Adds a subtle shadow for depth
-        }}
-      >
-        AI Assistant 💬
-      </button>
+      {!isChatOpen && (
+        <button
+          className="chat-launcher"
+          type="button"
+          onClick={() => setIsChatOpen(true)}
+        >
+          AI Assistant 💬
+        </button>
+      )}
 
       {/* CONDITIONAL RENDERING: Renders the ChatWindow only if isChatOpen is true */}
       {isChatOpen && (

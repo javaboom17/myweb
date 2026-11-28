@@ -112,6 +112,17 @@
   transform: translateY(-1px);
 }
 
+@media (max-width: 768px) {
+  .projects-section__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .projects-section__card {
+    min-height: 0;
+    padding: 22px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .projects-section__card,
   .projects-section__action {

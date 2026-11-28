@@ -75,12 +75,13 @@
   display: none;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 768px) {
   .portfolio-navbar {
     min-height: 64px;
   }
 
   .portfolio-navbar__menu-toggle {
+    display: grid;
     z-index: 2;
     width: 40px;
     height: 40px;

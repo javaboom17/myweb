@@ -35,3 +35,12 @@
   white-space: nowrap;
   border: 0;
 }
+
+@media (max-width: 768px) {
+  .particle-text.particle-text--expanded {
+    width: calc(100% + 80px);
+    height: calc(100% + 80px);
+    min-height: 0;
+    margin: -40px;
+  }
+}

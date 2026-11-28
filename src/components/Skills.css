@@ -57,6 +57,17 @@
   font-size: 0.86rem;
 }
 
+@media (max-width: 768px) {
+  .skills-section__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .skills-section__card {
+    min-width: 0;
+    padding: 18px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .skills-section__card {
     transition: none;

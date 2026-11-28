@@ -10,7 +10,7 @@
   min-height: 320px;
   overflow: hidden;
   color: var(--text, #e5e7eb);
-  background: var(--bg-soft, #101a30);
+  background: #000000;
   border: 1px solid var(--border, rgba(148, 163, 184, 0.16));
   border-radius: 18px;
   box-shadow: 0 18px 56px rgba(2, 6, 23, 0.42);

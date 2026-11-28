@@ -117,8 +117,8 @@
 .msg.typing .bubble {
   display: flex;
   align-items: center;
-  min-height: 42px;
-  padding: 8px 12px;
+  min-height: 32px;
+  padding: 6px 10px;
 }
 
 .loader {
@@ -126,7 +126,7 @@
   max-width: 100%;
   color: transparent;
   font-family: monospace;
-  font-size: 20px;
+  font-size: 14px;
   font-weight: bold;
   line-height: 1;
   background:

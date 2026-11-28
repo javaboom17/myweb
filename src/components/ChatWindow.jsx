@@ -54,7 +54,7 @@ export default function ChatWindow({ onClose }) {
         ...history,
         {
           role: 'assistant',
-          content: `Sorry, I couldn't get a reply from the chat service. ${reason} Check that the chat API is running and GEMINI_API_KEY is configured on the backend.`,
+          content: `Sorry, I couldn't get a reply from the chat service. ${reason}`,
         },
       ]);
     } finally {

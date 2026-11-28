@@ -620,14 +620,14 @@ img {
 
   #home {
     min-height: 0 !important;
-    height: min(76svh, 680px) !important;
-    justify-content: center !important;
-    padding: 76px 18px 24px !important;
+    height: clamp(320px, 50svh, 460px) !important;
+    justify-content: flex-start !important;
+    padding: 72px 18px 24px !important;
   }
 
   #home > div {
-    height: clamp(220px, 32svh, 300px) !important;
-    transform: none !important;
+    height: clamp(200px, 28svh, 260px) !important;
+    transform: translateY(-18px) !important;
   }
 
   .scroll-expand-followup {
@@ -641,6 +641,13 @@ img {
 
   .socials a {
     padding: 9px 14px;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  #home {
+    height: clamp(240px, 70svh, 320px) !important;
+    padding-top: 72px !important;
   }
 }
 

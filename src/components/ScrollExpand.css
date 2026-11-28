@@ -149,3 +149,9 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+
+@media (max-width: 768px), (max-height: 500px) and (orientation: landscape) {
+  .scroll-expand-section {
+    margin-top: 0;
+  }
+}

@@ -97,9 +97,7 @@ export default function ChatWindow({ onClose }) {
         {typing && (
           <div className="msg assistant typing" aria-label="Assistant is typing">
             <div className="bubble">
-              <span />
-              <span />
-              <span />
+              <div className="loader" />
             </div>
           </div>
         )}

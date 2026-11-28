@@ -117,24 +117,36 @@
 .msg.typing .bubble {
   display: flex;
   align-items: center;
-  gap: 5px;
-  min-height: 38px;
+  min-height: 42px;
+  padding: 8px 12px;
 }
 
-.msg.typing .bubble span {
-  width: 6px;
-  height: 6px;
-  background: var(--muted, #94a3b8);
-  border-radius: 50%;
-  animation: chat-typing 1s infinite ease-in-out;
+.loader {
+  width: fit-content;
+  max-width: 100%;
+  color: transparent;
+  font-family: monospace;
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1;
+  background:
+    radial-gradient(circle closest-side, currentColor 94%, transparent)
+    right / calc(200% - 1em) 100%;
+  animation: l24 1s infinite alternate linear;
 }
 
-.msg.typing .bubble span:nth-child(2) {
-  animation-delay: 0.15s;
-}
-
-.msg.typing .bubble span:nth-child(3) {
-  animation-delay: 0.3s;
+.loader::before {
+  content: 'Thinking...';
+  line-height: 1em;
+  color: transparent;
+  background: inherit;
+  background-image: radial-gradient(
+    circle closest-side,
+    var(--accent-2, #60a5fa) 94%,
+    transparent
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 
 .chat-input {
@@ -215,9 +227,10 @@
   opacity: 0.45;
 }
 
-@keyframes chat-typing {
-  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
-  30% { transform: translateY(-4px); opacity: 1; }
+@keyframes l24 {
+  100% {
+    background-position: left;
+  }
 }
 
 @keyframes chat-mic-pulse {
@@ -253,7 +266,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .msg.typing .bubble span,
+  .loader {
+    color: var(--accent-2, #60a5fa);
+    background: none;
+    animation: none;
+  }
+
+  .loader::before {
+    color: var(--accent-2, #60a5fa);
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+  }
+
   .icon-btn.mic.listening {
     animation: none;
   }
